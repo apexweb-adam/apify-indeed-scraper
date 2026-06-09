@@ -1,0 +1,55 @@
+{
+  "title": "Indeed Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "position": {
+      "title": "Position / search query",
+      "type": "string",
+      "description": "Job title to search for (e.g. 'Program Director').",
+      "editor": "textfield",
+      "default": "Program Director"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "Geographic filter (e.g. 'United States', 'Atlanta, GA', 'Remote').",
+      "editor": "textfield",
+      "default": "United States"
+    },
+    "country": {
+      "title": "Country code",
+      "type": "string",
+      "description": "Two-letter country code controlling which Indeed domain is used (us, uk, ca, etc.).",
+      "editor": "select",
+      "enum": ["US", "UK", "CA", "AU", "DE", "FR", "NL", "ES", "IT"],
+      "default": "US"
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Stop scraping after this many job items have been written to the dataset.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50
+    },
+    "freshnessDays": {
+      "title": "Posted within N days",
+      "type": "integer",
+      "description": "Restrict to jobs posted within the last N days (Indeed 'fromage' parameter). 0 means no filter.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 30,
+      "default": 14
+    },
+    "fetchDetails": {
+      "title": "Fetch full descriptions",
+      "type": "boolean",
+      "description": "Open each job's detail page to get the full job description (slower, more accurate). Recommended.",
+      "editor": "checkbox",
+      "default": true
+    }
+  },
+  "required": ["position", "country"]
+}

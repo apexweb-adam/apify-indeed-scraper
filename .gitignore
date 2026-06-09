@@ -1,0 +1,20 @@
+# Apify local storage (runtime data; never commit)
+storage/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env
+.env.local
+*.local.json
